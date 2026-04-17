@@ -23,27 +23,28 @@ const storage = multer.diskStorage({
   }
 });
 
-
 const upload = multer({ storage });
 
-
+// upload file
 app.post("/api/upload", upload.single("file"), (req, res) => {
-  const url = `http://localhost:5000/uploads/${req.file.filename}`;
+  const baseUrl = `${req.protocol}://${req.get("host")}`;
+  const url = `${baseUrl}/uploads/${req.file.filename}`;
   res.json({ url });
 });
 
-
+// static folder
 app.use("/uploads", express.static("uploads"));
 
-
-
+// routes
 app.use("/api/movies", movieRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/reports", reportRoutes);
 app.use("/api/series", series);
 app.use("/api/notifix", notifix);
 
+// PORT fix cho Render
+const PORT = process.env.PORT || 5000;
 
-app.listen(5000, '0.0.0.0', () => {
-  console.log("Server chạy http://localhost:5000");
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server chạy trên port ${PORT}`);
 });
