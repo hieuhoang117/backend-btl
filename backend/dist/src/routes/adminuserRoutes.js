@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const admin_user_1 = require("../controllers/admin_user");
+const authMiddleware_1 = require("../middlewares/authMiddleware");
+const router = (0, express_1.Router)();
+router.use(authMiddleware_1.verifyToken, authMiddleware_1.requireAdmin);
+router.get('/find', admin_user_1.findAdminUsers);
+router.get('/', admin_user_1.getAdminUsers);
+router.get('/:id', admin_user_1.getAdminUserById);
+router.patch('/:id/status', admin_user_1.updateUserStatus);
+router.patch('/:id/role', admin_user_1.updateUserRole);
+router.delete('/:id', admin_user_1.deleteAdminUser);
+exports.default = router;
