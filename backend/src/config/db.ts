@@ -1,5 +1,5 @@
-import { PrismaClient } from '@prisma/client';
 import { PrismaMariaDb } from '@prisma/adapter-mariadb';
+import { PrismaClient } from '@prisma/client';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -10,6 +10,7 @@ const adapter = new PrismaMariaDb({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
+  ssl: process.env.DB_SSL_CA ? { ca: process.env.DB_SSL_CA } : true,
 });
 
 const prisma = new PrismaClient({
@@ -22,6 +23,7 @@ export const connectDB = async () => {
     console.log('✅ Database connected successfully');
   } catch (error) {
     console.error('❌ Unable to connect to database:', error);
+    throw error;
   }
 };
 
